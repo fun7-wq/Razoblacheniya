@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ШОК! Одинокие Сердца Некста</title>
+    <style>
+        :root {
+            --main-yellow: #ffe600;
+            --main-red: #e60000;
+            --main-dark: #111111;
+            --main-light: #ffffff;
+        }
+
+        body {
+            background-color: var(--main-yellow);
+            color: var(--main-dark);
+            font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.05)), 
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.05));
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--main-light);
+            padding: 40px;
+            border: 8px solid var(--main-dark);
+            box-shadow: 15px 15px 0px var(--main-red);
+            position: relative;
+        }
+
+        .badge {
+            background-color: var(--main-red);
+            color: var(--main-light);
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 24px;
+            text-transform: uppercase;
+            transform: rotate(-5deg);
+            box-shadow: 4px 4px 0px var(--main-dark);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3.5em;
+            text-transform: uppercase;
+            color: var(--main-dark);
+            margin: 0 0 20px 0;
+            line-height: 1;
+            text-shadow: 3px 3px 0px var(--main-yellow), -2px -2px 0px var(--main-red);
+        }
+
+        h2 {
+            background-color: var(--main-dark);
+            color: var(--main-yellow);
+            padding: 10px;
+            font-size: 1.8em;
+            text-transform: uppercase;
+            margin-top: 40px;
+            display: inline-block;
+            transform: skewX(-10deg);
+        }
+
+        p {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .highlight {
+            background-color: var(--main-red);
+            color: var(--main-light);
+            padding: 2px 8px;
+            text-transform: uppercase;
+        }
+
+        /* Галерея скриншотов */
+        .evidence-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .evidence-item {
+            text-align: center;
+            background: #f0f0f0;
+            padding: 15px;
+            border: 3px dashed #999;
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+        }
+        
+        .evidence-item:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .evidence-item:hover {
+            transform: scale(1.02) rotate(0deg);
+            z-index: 10;
+        }
+
+        .evidence-item img {
+            max-width: 100%;
+            height: auto;
+            border: 5px solid var(--main-dark);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .evidence-caption {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--main-red);
+            margin-top: 10px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+        }
+
+        /* Спойлер и концовка */
+        .investigation-result {
+            margin-top: 50px;
+            text-align: center;
+            padding: 30px;
+            border: 5px solid var(--main-red);
+            background-color: var(--main-yellow);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .investigation-result h3 {
+            font-size: 2.5em;
+            margin: 0 0 20px 0;
+            color: var(--main-red);
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px var(--main-dark);
+        }
+
+        .spoiler-btn {
+            background-color: var(--main-dark);
+            color: var(--main-light);
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            font-family: 'Arial Black', sans-serif;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+            box-shadow: 6px 6px 0px var(--main-red);
+            margin-top: 20px;
+        }
+
+        .spoiler-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px var(--main-red);
+        }
+
+        .spoiler-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px var(--main-red);
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 30px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden-content.visible {
+            display: block;
+        }
+
+        .fool-text {
+            font-size: 4em;
+            color: var(--main-red);
+            margin: 0;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0px var(--main-dark), 5px 5px 0px var(--main-light);
+        }
+
+        .confetti-gif {
+            font-size: 5em;
+            margin: 10px 0;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px; border-width: 4px; box-shadow: 8px 8px 0px var(--main-red); }
+            h1 { font-size: 2em; }
+            .badge { font-size: 18px; }
+            .investigation-result h3 { font-size: 1.8em; }
+            .fool-text { font-size: 2.5em; }
+            .spoiler-btn { padding: 15px 20px; font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="badge">Эксклюзив!</div>
+
+    <h1>РАЗОБЛАЧЕНИЕ В НЕКСТЕ</h1>
+    <p style="text-align: center; font-size: 1.5em; color: var(--main-red); margin-top: -10px; font-family: 'Arial Black';">СПЕЦИАЛЬНОЕ РАССЛЕДОВАНИЕ НАШЕЙ РЕДАКЦИИ</p>
+
+    <article>
+        <p>Мы думали, что знаем её. Ангел во плоти. Самая добрая, чуткая и прекрасная девушка-администратор нашего уютного чата NEXT. Её аватарка сводила с ума, её голосовые сообщения заставляли мужские сердца биться чаще.</p>
+        
+        <p>Но за маской виртуальной принцессы скрывался <span class="highlight">хладнокровный хищник</span>. В редакцию "Одиноких Сердец" поступили десятки анонимных жалоб от самых уважаемых мужчин нашего комьюнити. Все они стали жертвами жестокого обмана и финансового вымогательства.</p>
+
+        <h2>Приобщено к делу: Слитые скрины</h2>
+        <p>Анонимный источник предоставил нам реальные скриншоты переписок. Посмотрите, как она это делала!</p>
+
+        <div class="evidence-gallery">
+            <div class="evidence-item">
+                <img src="https://i.imgur.com/DVfw5AP.jpeg" alt="Скриншот переписки 1">
+                <div class="evidence-caption">Документ №1: Классическая схема обработки</div>
+            </div>
+            
+            <div class="evidence-item">
+                <img src="https://i.imgur.com/BrlJ5Cb.jpeg" alt="Скриншот переписки 2">
+                <div class="evidence-caption">Документ №2: Переход к активным действиям</div>
+            </div>
+
+            <div class="evidence-item">
+                <img src="https://i.imgur.com/eBL1RG8.jpeg" alt="Скриншот переписки 3">
+                <div class="evidence-caption">Документ №3: Давление на жалость</div>
+            </div>
+        </div>
+
+        <h2>ПРАВДА ВСПЛЫЛА</h2>
+        <p>Наши технические администраторы провели колоссальную работу. Мы отследили IP-адреса, проанализировали метаданные пересланных "кружочков" и перехватили транзакции.</p>
+        
+        <p>Истина оказалась шокирующей. Никакой блондинки с 3-м размером и пухлыми губами не существует. Геолокация привела нас в спальный район. Мы выяснили, что за клавиатурой сидит <span class="highlight">весьма пухлая девушка</span>, которая целыми днями ест чипсы, пьет колу и мастерски использует программы для изменения голоса.</p>
+
+        <div class="investigation-result">
+            <h3>ФИНАЛ РАССЛЕДОВАНИЯ</h3>
+            <p>Мы получили доступ к её веб-камере в момент, когда она просила очередной донат.</p>
+            <p style="font-size: 1.4em; color: var(--main-dark);">ГОТОВЫ ЛИ ВЫ УВИДЕТЬ ПРАВДУ И РАЗБИТЬ СВОИ ИЛЛЮЗИИ?</p>
+            
+            <button class="spoiler-btn" id="revealBtn">ОТКРЫТЬ ФОТО НАСТОЯЩЕЙ (18+)</button>
+
+            <div class="hidden-content" id="secretContent">
+                <div class="confetti-gif">🤡🎉👻</div>
+                <p class="fool-text">С 1 АПРЕЛЯ!</p>
+                <p class="fool-text" style="font-size: 2.5em; margin-top: 10px; color: var(--main-dark);">НИКОМУ НЕ ВЕРЬ!</p>
+                <p style="margin-top: 30px; font-family: Arial, sans-serif; font-size: 1.2em; color: #555;">Ни один админ не пострадал. Берегите свои нервы, деньги и с Днем Дурака, ребята из чата Некст!</p>
+            </div>
+        </div>
+
+    </article>
+</div>
+
+<script>
+    document.getElementById('revealBtn').addEventListener('click', function() {
+        this.style.display = 'none';
+        const content = document.getElementById('secretContent');
+        content.classList.add('visible');
+    });
+</script>
+
+</body>
+</html>
